@@ -1,7 +1,31 @@
+import os
+import sys
+from unittest.mock import patch
+
+import build
 from django.contrib.auth.models import User
 from django.core import mail
 from django.test import TestCase, override_settings
 from django.urls import reverse
+
+
+class VercelBuildTests(TestCase):
+    @patch('build.subprocess.run')
+    def test_preview_build_skips_production_migrations(self, run):
+        with patch.dict(os.environ, {'VERCEL_ENV': 'preview'}):
+            build.main()
+
+        run.assert_not_called()
+
+    @patch('build.subprocess.run')
+    def test_production_build_runs_migrations(self, run):
+        with patch.dict(os.environ, {'VERCEL_ENV': 'production'}):
+            build.main()
+
+        run.assert_called_once_with(
+            [sys.executable, 'manage.py', 'migrate', '--noinput'],
+            check=True,
+        )
 
 
 class AuthenticationTests(TestCase):
