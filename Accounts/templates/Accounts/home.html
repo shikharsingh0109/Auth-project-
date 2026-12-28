@@ -1,0 +1,47 @@
+{% extends "Accounts/base.html" %}
+
+{% block content %}
+<section class="hero container">
+    <div class="hero-copy">
+        <span class="eyebrow"><span class="status-dot"></span> A calmer way to manage your account</span>
+        <h1>Everything in its right place<span class="accent">.</span></h1>
+        <p class="hero-description">Sign in, keep your details up to date, and know your account is looked after. No clutter. Just the essentials, done well.</p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="{% url 'signup' %}">Get started <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="{% url 'login' %}">I already have an account</a>
+        </div>
+        <div class="hero-note"><span class="note-icon" aria-hidden="true">✦</span><span>Thoughtful by design. Secure by default.</span></div>
+    </div>
+    <div class="hero-art" aria-label="Account overview preview">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="floating-spark spark-one">✦</div>
+        <div class="floating-spark spark-two">✳</div>
+        <div class="preview-card">
+            <div class="preview-top"><span class="preview-label">YOUR SPACE</span><span class="preview-status"><span class="status-dot"></span> All clear</span></div>
+            <div class="preview-avatar">✦</div>
+            <p class="preview-greeting">A little space for</p>
+            <h2>what matters.</h2>
+            <div class="preview-divider"></div>
+            <div class="preview-row"><span class="preview-icon">◎</span><span>Your details, up to date</span><span class="check-mark">✓</span></div>
+            <div class="preview-row"><span class="preview-icon">⌑</span><span>Your account, in your hands</span><span class="check-mark">✓</span></div>
+            <div class="preview-bottom"><span>MADE FOR PEACE OF MIND</span><span>01 — 03</span></div>
+        </div>
+        <div class="art-caption">A more human kind of account</div>
+    </div>
+</section>
+
+<section class="feature-section">
+    <div class="container">
+        <div class="section-heading">
+            <span class="eyebrow eyebrow-dark">THE LITTLE THINGS, TAKEN CARE OF</span>
+            <h2>Simple where it should be.<br><span class="serif-italic">Thoughtful where it counts.</span></h2>
+        </div>
+        <div class="feature-grid">
+            <article class="feature-card"><span class="feature-number">01</span><span class="feature-icon">↗</span><h3>Your own space</h3><p>A personal dashboard that makes it easy to pick up right where you left off.</p></article>
+            <article class="feature-card"><span class="feature-number">02</span><span class="feature-icon">◎</span><h3>Details in your hands</h3><p>Update your profile and change your password whenever you need to.</p></article>
+            <article class="feature-card"><span class="feature-number">03</span><span class="feature-icon">✳</span><h3>A safer sign-in</h3><p>Passwords are securely protected, and private pages stay yours alone.</p></article>
+        </div>
+    </div>
+</section>
+{% endblock content %}

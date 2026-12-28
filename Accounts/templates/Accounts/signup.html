@@ -1,0 +1,31 @@
+{% extends "Accounts/base.html" %}
+{% block title %}Create your account — Northstar{% endblock %}
+{% block content %}
+<section class="auth-wrap container">
+    <div class="auth-aside">
+        <span class="eyebrow">A GOOD PLACE TO BEGIN</span>
+        <h1>Make a little<br>room for <span class="serif-italic">you.</span></h1>
+        <p>Create your account in just a moment. The rest is yours to make your own.</p>
+        <div class="auth-aside-note"><span>✦</span> Your details are yours to manage.</div>
+    </div>
+    <div class="auth-card">
+        <span class="eyebrow eyebrow-dark">GET STARTED</span>
+        <h2>Create account</h2>
+        <p class="form-intro">A few details and you're all set.</p>
+        <form method="post" class="form-stack" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                <div class="form-field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<div class="field-help">{{ field.help_text|safe }}</div>{% endif %}
+                    {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                </div>
+            {% endfor %}
+            <button class="button button-primary button-wide" type="submit">Create my account <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="form-switch">Already have an account? <a href="{% url 'login' %}">Sign in</a></p>
+    </div>
+</section>
+{% endblock content %}

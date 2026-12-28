@@ -1,0 +1,12 @@
+{% extends "Accounts/base.html" %}
+{% block title %}Your overview — Northstar{% endblock %}
+{% block content %}
+<section class="workspace container">
+    <div class="workspace-heading"><div><span class="eyebrow eyebrow-dark">YOUR ACCOUNT</span><h1>Recent activity<span class="accent">.</span></h1><p>A quick look at the details that matter for your account.</p></div></div>
+    <div class="activity-card">
+        <div class="activity-item"><span class="activity-marker">✦</span><div><span class="feature-number">ACCOUNT CREATED</span><h2>Your Northstar account began</h2><p>{{ user.date_joined|date:"F j, Y" }}</p></div></div>
+        <div class="activity-item"><span class="activity-marker">↗</span><div><span class="feature-number">LAST SUCCESSFUL SIGN-IN</span><h2>{% if user.last_login %}You signed in{% else %}Welcome to your account{% endif %}</h2><p>{% if user.last_login %}{{ user.last_login|date:"F j, Y · g:i A" }}{% else %}Your account is ready to use.{% endif %}</p></div></div>
+        <div class="activity-footer"><span>Your account information is private to you.</span><a class="text-link" href="{% url 'profile' %}">Review profile <span aria-hidden="true">→</span></a></div>
+    </div>
+</section>
+{% endblock content %}

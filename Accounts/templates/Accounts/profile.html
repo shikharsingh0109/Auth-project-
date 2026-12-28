@@ -1,0 +1,31 @@
+{% extends "Accounts/base.html" %}
+{% block title %}Your profile — Northstar{% endblock %}
+{% block content %}
+<section class="workspace container">
+    <div class="workspace-heading">
+        <div><span class="eyebrow eyebrow-dark">YOUR ACCOUNT</span><h1>Your profile<span class="accent">.</span></h1><p>Keep the details on your account up to date.</p></div>
+        <div class="profile-avatar">{{ user.username|first|upper }}</div>
+    </div>
+    <div class="workspace-grid">
+        <div class="settings-card">
+            <div class="card-heading"><div><span class="eyebrow eyebrow-dark">PERSONAL DETAILS</span><h2>About you</h2></div><span class="feature-icon">◎</span></div>
+            <form method="post" class="form-stack">
+                {% csrf_token %}
+                {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+                {% for field in form %}
+                    <div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</div>
+                {% endfor %}
+                <button class="button button-primary" type="submit">Save changes <span aria-hidden="true">↗</span></button>
+            </form>
+        </div>
+        <aside class="settings-card security-card">
+            <span class="eyebrow eyebrow-dark">ACCOUNT SECURITY</span><h2>You're in control.</h2>
+            <p>Keep your account protected with a password only you know.</p>
+            <a class="text-link" href="{% url 'password_change' %}">Change your password <span aria-hidden="true">→</span></a>
+            <div class="security-separator"></div>
+            <span class="feature-number">MEMBER SINCE</span>
+            <p class="member-date">{{ user.date_joined|date:"F Y" }}</p>
+        </aside>
+    </div>
+</section>
+{% endblock content %}
