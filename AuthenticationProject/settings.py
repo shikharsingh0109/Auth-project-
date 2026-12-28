@@ -24,16 +24,22 @@ def env_bool(name, default=False):
     return os.environ.get(name, str(default)).strip().lower() in {"1", "true", "yes", "on"}
 
 
-DEBUG = env_bool("DJANGO_DEBUG", True)
+DEBUG = env_bool("DJANGO_DEBUG", not env_bool("VERCEL"))
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "")
 if not SECRET_KEY:
     if not DEBUG:
         raise RuntimeError("Set DJANGO_SECRET_KEY before running with DJANGO_DEBUG=False.")
     SECRET_KEY = "development-only-northstar-key-do-not-use-in-production"
 
+default_hosts = ["localhost", "127.0.0.1"]
+default_hosts.extend(
+    os.environ[name]
+    for name in ("VERCEL_URL", "VERCEL_PROJECT_PRODUCTION_URL")
+    if os.environ.get(name)
+)
 ALLOWED_HOSTS = [
     host.strip()
-    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
+    for host in os.environ.get("DJANGO_ALLOWED_HOSTS", ",".join(default_hosts)).split(",")
     if host.strip()
 ]
 if not DEBUG and not ALLOWED_HOSTS:
@@ -93,12 +99,29 @@ WSGI_APPLICATION = 'AuthenticationProject.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+DATABASE_URL = os.environ.get("DATABASE_URL")
+if DATABASE_URL:
+    import dj_database_url
+
+    DATABASES = {
+        'default': dj_database_url.parse(
+            DATABASE_URL,
+            conn_max_age=600,
+            conn_health_checks=True,
+            ssl_require=not DEBUG,
+        )
     }
-}
+else:
+    if not DEBUG:
+        raise RuntimeError(
+            "Set DATABASE_URL to a persistent PostgreSQL database before production startup."
+        )
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'db.sqlite3',
+        }
+    }
 
 
 # Password validation

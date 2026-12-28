@@ -33,8 +33,18 @@ Set environment variables in the hosting provider's secret/configuration panel; 
 - Set `DJANGO_CSRF_TRUSTED_ORIGINS` to the site's full HTTPS origin(s), comma-separated.
 - Configure `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD`, `EMAIL_USE_TLS`, and `DEFAULT_FROM_EMAIL` with a real email provider so password recovery works.
 - Ensure the host terminates HTTPS and forwards `X-Forwarded-Proto: https`.
-- Use persistent storage and backups for `db.sqlite3`, or configure a managed production database before running multiple app instances.
+- Configure a managed PostgreSQL database and set `DATABASE_URL`. The app intentionally refuses to start in production without this persistent database; Vercel's function filesystem must not be used for user accounts.
 - Run `python manage.py migrate` and `python manage.py collectstatic --noinput` as part of deployment.
 - Run `python manage.py check --deploy` against the final production environment.
 
 Static assets are served by WhiteNoise. The development server and SQLite database are for local development; production hosting, domain registration, email-provider credentials, and database provisioning must be configured with the chosen provider.
+
+## Deploy to Vercel
+
+1. Import [the GitHub repository](https://github.com/shikharsingh0109/Auth-project-) into Vercel. Vercel detects Django from `manage.py`, serves collected static assets from its CDN, and uses `AuthenticationProject/wsgi.py` for the Python function.
+2. Add a managed PostgreSQL integration (for example, Neon) and confirm it provides `DATABASE_URL` to the deployment.
+3. Add `DJANGO_SECRET_KEY` (generate a unique value with `python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"`), set `DJANGO_DEBUG=False`, and configure SMTP environment variables for password recovery.
+4. Add a custom domain to `DJANGO_ALLOWED_HOSTS` if you use one. The Vercel deployment URL and production URL are also accepted automatically.
+5. Before opening the site to users, run `vercel env run -e production -- python manage.py migrate` to create the account tables. Each later schema change needs its migration applied to the production database.
+
+Vercel CLI deployment requires signing in with `vercel login`. Keep Vercel environment values in its project settings; never commit them.
